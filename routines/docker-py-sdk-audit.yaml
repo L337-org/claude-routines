@@ -9,12 +9,9 @@ repositories:
 allowed_tools: [Bash, Read, Write, Edit, Glob, Grep, WebFetch]
 mcp_connectors: [Slack]
 note: >-
-  Replaces the two-routine "Phase 1 - detect" / "Phase 2 - draft PR" pair. The split existed so
-  sonnet could do the cheap weekly scan and opus be woken only when there was something to fix, but
-  the handoff was a RemoteTrigger call from inside a routine session - which does not work, so the
-  chain had been dead since it was created and Phase 1 was telling readers of a public issue that
-  Phase 2 would pick their work up. One opus routine now does both, reports to Slack, and opens a PR;
-  the intermediate GitHub issue is gone since nothing needs to read it any more.
+  One routine rather than a cheap sonnet scan that wakes an opus routine only when there is
+  something to fix: the handoff would need a routine to call RemoteTrigger, which a routine
+  session cannot do (see AGENTS.md).
 autofix_on_pr_create: true
 
 prompt: |-

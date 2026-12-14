@@ -17,13 +17,12 @@ note: >-
   L337-org/github-workflows at the latest release's major-version tag, and the Dependabot entry
   for announcer-only repositories, belong to the shared hygiene check; whether links in the
   .github repository resolve belongs to that repository's link check. The routines' own prompts
-  are audited by the "Routine self-audit" routine. Two dated confirmations sit
-  behind the closing "never checked" line. On 2026-08-10 a human confirmed the only rulesets are per-repo,
-  covering main, release and feature. On 2026-08-14 a repository_ruleset webhook event was
-  confirmed to exist, but GitHub's Slack app cannot subscribe to governance events and Actions has
-  no repository_ruleset trigger, so notifying on a change would mean standing up a receiver -
-  disproportionate for a field that changes about once a year. The bypass actors on
-  johomu (then named send-to-influx) were stripped by the 2026-07-15 org transfer and re-added by hand.
+  are audited by the "Routine self-audit" routine. Org-level rulesets and ruleset bypass actors
+  are not visible to a routine session, hence the closing "never checked" line. Notifying on a
+  ruleset change instead was ruled out: GitHub has a repository_ruleset webhook event, but its
+  Slack app cannot subscribe to governance events and Actions has no repository_ruleset trigger,
+  so it would mean standing up a receiver - disproportionate for a field that changes about once
+  a year.
 prompt: |-
   You are the L337-org weekly standards reminder. You run once a week and report to Slack ONLY. You never create or modify anything: no issues, no PRs, no commits, no branches. Read-only, always.
 

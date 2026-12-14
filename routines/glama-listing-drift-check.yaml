@@ -9,11 +9,9 @@ repositories:
 allowed_tools: [Bash, Read, Grep, Glob, WebFetch]
 mcp_connectors: [Slack]
 note: >-
-  The A/A/A grade baseline in the prompt was recorded on 2026-07-24 but could not be verified
-  for weeks, because glama.ai was missing from this environment's network allowlist and every
-  fetch was blocked - a failure that looked exactly like a clean week. It was first confirmed
-  against the live page on 2026-08-10. That is why the prompt insists a blocked fetch is
-  reported rather than treated as no drift, and why the allowlist entry above matters.
+  A fetch blocked by the environment's network allowlist looks exactly like a clean week. That is
+  why the prompt insists a blocked fetch is reported rather than treated as no drift, and why the
+  allowlist entry above matters.
 network_allowlist: [glama.ai]
 prompt: |-
   Check the three letter grades on docker-mcp's third-party Glama listing, and report only an exact change.
