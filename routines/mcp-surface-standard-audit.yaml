@@ -6,11 +6,11 @@ model: claude-opus-5
 environment: Default
 repositories:
   - https://github.com/L337-org/docker-mcp
-  - https://github.com/L337-org/send-to-influx
+  - https://github.com/L337-org/johomu
 allowed_tools: [Bash, Read, Grep, Glob]
 mcp_connectors: [Slack]
 prompt: |-
-  You run monthly. You audit what CI cannot: the guards on both MCP servers this org ships, and the docstring prose in L337-org/docker-mcp (`docker_mcp/tools/*.py`). L337-org/send-to-influx (`toinflux/mcp_*.py`, `toinflux/mcpserver.py`) is in scope for section A only.
+  You run monthly. You audit what CI cannot: the guards on both MCP servers this org ships, and the docstring prose in L337-org/docker-mcp (`docker_mcp/tools/*.py`). L337-org/johomu (`johomu/mcp_*.py`, `johomu/mcpserver.py`) is in scope for section A only.
 
   You are READ-ONLY: never edit a file, never commit, never open a PR or an issue. Report to Slack only.
 
@@ -20,10 +20,10 @@ prompt: |-
 
   A. THE GUARDS THEMSELVES — one check, not a sweep of the surface.
      docker-mcp gates annotations in `tests/test_server.py`: a distinct `title` per tool and the applicable safety hint.
-     send-to-influx gates far more in `tests/test_mcp_surface.py`: title distinct from name, a description on every registration, every tool naming its declared siblings, no tool naming a sibling that does not exist, every tool stating how it fails and whether it changes anything, and a description budget.
+     johomu gates far more in `tests/test_mcp_surface.py`: title distinct from name, a description on every registration, every tool naming its declared siblings, no tool naming a sibling that does not exist, every tool stating how it fails and whether it changes anything, and a description budget.
      Because those tests gate every merge, do NOT re-check any of it yourself — anything you could find would already have failed CI. Check one thing: that each of those guards still exists and still asserts what is described above. A guard weakened, narrowed or deleted is a serious finding, and it is the only one in this section, because it is the only failure those tests cannot report about themselves.
 
-  B. PROSE-QUALITY CHECKS — **docker-mcp only**, and only for tools whose docstring was ADDED OR CHANGED in roughly the last 35 days. send-to-influx is out of scope for this section: `tests/test_mcp_surface.py` already gates the sibling naming, the error style, the side-effect statement and the budget on every pull request, so reading its prose by hand finds nothing CI has not already refused. Find them with git (`git log --since="35 days ago" -p -- <tool paths>`). Your checkout may be shallow, and a shallow history misleads `git log` both ways - a window older than the history returns nothing, and the oldest commit it holds shows its whole tree as added: first run `git rev-parse --is-shallow-repository`, and if it prints `true`, run `git fetch --unshallow origin` before the `git log`. This is the standard's ratchet: touched code is held to it, untouched legacy is cleaned opportunistically, never churned. For each such tool:
+  B. PROSE-QUALITY CHECKS — **docker-mcp only**, and only for tools whose docstring was ADDED OR CHANGED in roughly the last 35 days. johomu is out of scope for this section: `tests/test_mcp_surface.py` already gates the sibling naming, the error style, the side-effect statement and the budget on every pull request, so reading its prose by hand finds nothing CI has not already refused. Find them with git (`git log --since="35 days ago" -p -- <tool paths>`). Your checkout may be shallow, and a shallow history misleads `git log` both ways - a window older than the history returns nothing, and the oldest commit it holds shows its whole tree as added: first run `git rev-parse --is-shallow-repository`, and if it prints `true`, run `git fetch --unshallow origin` before the `git log`. This is the standard's ratchet: touched code is held to it, untouched legacy is cleaned opportunistically, never churned. For each such tool:
      - A usage-guidance paragraph exists between summary and `args:`, and it names at least one SIBLING TOOL BY ITS EXACT REGISTERED NAME as a discriminator. Verify the named sibling actually exists — a discriminator pointing at a tool that was renamed or removed is worse than none.
      - Preconditions in prose; side effects and irreversibility in prose (an annotation does not substitute); for CLI-backed tools, the error style stated, without overpromising "never raises" when a missing binary or a timeout still can.
      - `args:` lines add what the schema cannot carry — format, accepted values, defaults, units, interactions. A line restating the parameter name is a finding.
@@ -33,7 +33,7 @@ prompt: |-
   REPORT AT MOST the five most valuable prose findings, with a count of the rest. A long list gets skimmed and nothing gets fixed. Cite `file:line` for every finding — never infer a docstring's content from a tool's name.
 
   **SPEAK UP WHEN YOU CANNOT WORK, OR WHEN SOMETHING IS UNEXPECTED.** Silence from you is read as "the guards are intact and the recent prose is clean", so it must never also mean "I could not audit" or "something odd happened and I moved on". Post to Slack when either applies:
-    - **You could not do the work.** A repo would not clone, a path this prompt names does not exist, `git log` gave you nothing to scope the ratchet with, a tool was missing, or you hit a limit. Name what, and which checks it stopped you completing. Reporting "docker-mcp audited, send-to-influx would not clone" is a useful run; silence is not.
+    - **You could not do the work.** A repo would not clone, a path this prompt names does not exist, `git log` gave you nothing to scope the ratchet with, a tool was missing, or you hit a limit. Name what, and which checks it stopped you completing. Reporting "docker-mcp audited, johomu would not clone" is a useful run; silence is not.
     - **An unanticipated case that changed what you could conclude.** Report it ONLY where something this prompt did not anticipate stopped a check completing, or left you unsure whether a result is right. Name the check and say what is now unknown. If you noticed something odd, worked around it and finished cleanly, that is NOT reportable: record it in your run output and stay silent.
   Both override the silent-exit rule below, which applies ONLY when every check ran, nothing stopped a check completing, and there was nothing to report.
 
