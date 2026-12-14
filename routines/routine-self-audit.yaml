@@ -9,7 +9,7 @@ repositories:
   - https://github.com/L337-org/claude-routines
   # The repositories the routines' prompts make claims about.
   - https://github.com/L337-org/docker-mcp
-  - https://github.com/L337-org/send-to-influx
+  - https://github.com/L337-org/johomu
   - https://github.com/L337-org/apt
   - https://github.com/L337-org/.github
   - https://github.com/L337-org/homebrew-tap
