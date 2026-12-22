@@ -10,8 +10,11 @@ repositories:
 allowed_tools: [Bash, Read, Grep, Glob, WebFetch]
 mcp_connectors: [Slack]
 note: |-
-  Disabled because no dependency is held on an upstream reason, so there is nothing to re-test. An
+  Keep this disabled while the prompt registers no subject: there is then nothing to re-test. An
   ordinary version range is not a hold: Dependabot proposes raising it.
+
+  Accepted limitation: while this is disabled, nothing looks for holds nobody registered. Running it
+  monthly for that search alone was considered and rejected as not worth a run.
 
   To register a hold and re-enable this routine:
     1. Replace the "none registered" line in the prompt with a SUBJECT entry naming the dependency,
